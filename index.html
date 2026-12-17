@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EverAfter Wedding Planner — Practice Website</title>
+<meta name="description" content="Practice wedding planner website with vendor search, budget calculator and booking form. Sample data only.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="#">EverAfter<span>.</span></a>
+  <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav class="main-nav">
+    <a href="#vendors">Vendors</a><a href="#budget">Budget Calculator</a>
+    <a href="#packages">Packages</a><a href="#faq">FAQ</a><a href="#book" class="btn btn-small">Book a Date</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">Sample / Practice Website — not a real business</p>
+  <h1>Your wedding day, planned without the stress.</h1>
+  <p class="lead">Compare sample vendors, estimate your budget in seconds, and send a booking request — all from one page.</p>
+  <div class="hero-actions"><a href="#vendors" class="btn">Browse Vendors</a><a href="#budget" class="btn btn-ghost">Estimate Budget</a></div>
+  <div class="stats"><div><strong>120+</strong><span>Sample events planned</span></div><div><strong>40+</strong><span>Sample vendors</span></div><div><strong>4.9/5</strong><span>Sample rating</span></div></div>
+</section>
+
+<section id="vendors" class="section">
+  <h2>Find a vendor</h2>
+  <p class="muted">All names and prices below are sample practice data.</p>
+  <div class="toolbar">
+    <input id="vendorSearch" type="search" placeholder="Search vendors, e.g. photography" aria-label="Search vendors">
+    <select id="vendorCategory" aria-label="Filter by category">
+      <option value="all">All categories</option><option value="venue">Venue</option>
+      <option value="photography">Photography</option><option value="catering">Catering</option>
+      <option value="decor">Decor</option><option value="music">Music</option>
+    </select>
+    <select id="vendorSort" aria-label="Sort vendors">
+      <option value="featured">Sort: Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option>
+    </select>
+  </div>
+  <div id="vendorGrid" class="grid"></div>
+  <p id="vendorEmpty" class="empty" hidden>No sample vendors match your search. Try another keyword.</p>
+</section>
+
+<section id="budget" class="section alt">
+  <h2>Wedding budget calculator</h2>
+  <p class="muted">Move the sliders to estimate a sample total budget.</p>
+  <div class="calc">
+    <label>Guests <output id="guestsOut">200</output><input id="guests" type="range" min="50" max="1000" step="50" value="200"></label>
+    <label>Cost per guest (PKR) <output id="perGuestOut">2,500</output><input id="perGuest" type="range" min="1000" max="8000" step="250" value="2500"></label>
+    <label>Venue &amp; decor (PKR) <output id="venueOut">300,000</output><input id="venue" type="range" min="50000" max="1500000" step="50000" value="300000"></label>
+    <label>Photo, video &amp; music (PKR) <output id="mediaOut">150,000</output><input id="media" type="range" min="30000" max="600000" step="10000" value="150000"></label>
+    <div class="calc-result"><span>Estimated total</span><strong id="budgetTotal">PKR 950,000</strong><small id="budgetNote"></small></div>
+  </div>
+</section>
+
+<section id="packages" class="section">
+  <h2>Planning packages</h2>
+  <div class="grid pricing">
+    <article class="card"><h3>Essential</h3><p class="price">PKR 75,000</p><ul><li>Vendor shortlist</li><li>Budget sheet</li><li>Day timeline</li></ul><a href="#book" class="btn btn-ghost">Choose Essential</a></article>
+    <article class="card featured"><p class="badge">Most popular</p><h3>Complete</h3><p class="price">PKR 150,000</p><ul><li>Everything in Essential</li><li>Vendor booking help</li><li>On-day coordinator</li></ul><a href="#book" class="btn">Choose Complete</a></article>
+    <article class="card"><h3>Luxury</h3><p class="price">PKR 300,000</p><ul><li>Everything in Complete</li><li>Custom theme design</li><li>Guest management desk</li></ul><a href="#book" class="btn btn-ghost">Choose Luxury</a></article>
+  </div>
+</section>
+
+<section id="faq" class="section alt">
+  <h2>Frequently asked questions</h2>
+  <div class="faq-item"><button class="faq-q" aria-expanded="false">How early should we book?</button><div class="faq-a"><p>For sample planning, 3–6 months before the date gives the best vendor choice.</p></div></div>
+  <div class="faq-item"><button class="faq-q" aria-expanded="false">Can you plan a small wedding?</button><div class="faq-a"><p>Yes, the Essential package is made for intimate events with fewer guests.</p></div></div>
+  <div class="faq-item"><button class="faq-q" aria-expanded="false">Is this a real business?</button><div class="faq-a"><p>No. This is a practice website with sample data, built for learning front-end development.</p></div></div>
+</section>
+
+<section id="book" class="section">
+  <h2>Book a consultation</h2>
+  <form id="bookingForm" novalidate>
+    <label>Your name<input name="name" type="text" placeholder="e.g. Sample Name" required></label>
+    <label>Email<input name="email" type="email" placeholder="you@example.com" required></label>
+    <label>Wedding date<input name="date" type="date" required></label>
+    <label>Package<select name="package"><option>Essential</option><option selected>Complete</option><option>Luxury</option></select></label>
+    <label class="full">Message<textarea name="message" rows="4" placeholder="Tell us about your plans (sample)"></textarea></label>
+    <p class="form-error full" id="formError" role="alert"></p>
+    <button class="btn full" type="submit">Send booking request</button>
+    <p class="form-success full" id="formSuccess" role="status"></p>
+  </form>
+</section>
+
+<footer><p>EverAfter — practice project. Sample data only, not a real business.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
